@@ -4,7 +4,7 @@
 
 # Table of Contents
 
-[How to download NPM](#How-to-download-NPM)
+[How to download Node.js](#How-to-download-NPM)
 
 
 # How to download Node.js
