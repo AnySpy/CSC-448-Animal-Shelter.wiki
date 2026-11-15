@@ -2,7 +2,7 @@
 
 I'm thinking of having two views that can be queried to set up the two ways I think animals are likely to be represented on the site. 
 
-<em> animal_card </em>
+<strong> animal_card </strong>
 
 this will be the small summary view that shows up in the list of search results
 
@@ -14,7 +14,7 @@ this will be the small summary view that shows up in the list of search results
 * age int (calculated from a date of birth on the backend)
 * img thumbnail url
 
-<em> animal_profile </em>
+<strong> animal_profile </strong>
 
 This is the more detailed view when you click on one of the search result cards
 
