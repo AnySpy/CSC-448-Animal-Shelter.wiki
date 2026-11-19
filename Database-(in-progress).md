@@ -1,6 +1,50 @@
-# Animal Packages
+# Supabase Access Credentials
 
-I'm thinking of having two views that can be queried to set up the two ways I think animals are likely to be represented on the site. 
+<strong>API URL:</strong> https://zhdnxnlgwpfrtlzqqaqv.supabase.co
+
+<strong>Publishable key:</strong> sb_publishable_Nl-WQpVBjoceCloNdl2VAg_gIAaxbjB
+
+Only the publishable key should be in any user side code the other key is basically only for server from what I understand.
+
+# Schema Diagram
+<img width="1396" height="1135" alt="image" src="https://github.com/user-attachments/assets/8d078417-9036-48eb-ae0e-10d84e2e18fa" />
+*<em>last updated 11/18/26 </em>
+
+# Linking with Supabase
+
+First this library will need to be installed. 
+
+    npm install @supabase/supabase-js
+
+The code to contact the DB 
+
+    import { createClient } from '@supabase/supabase-js'
+
+    const supabaseUrl = "url"
+    const supabaseKey = "public key" // DO NOT USE THE OTHER KEY
+
+    export const supabase = createClient(
+      supabaseUrl,
+      supabaseKey
+    )
+
+# Data Limits
+
+Supabase's free plan has an egress limit of 5gb. I'm a little worried that images will eat through that quickly once I have that part going may be worth using a place holder image from local files while building components and testing other aspects of the site. 
+
+# API Docs
+
+[Starter Docs](https://supabase.com/docs/guides/getting-started/quickstarts/reactjs)
+
+## Authentication and Registration.
+
+[authentication description] (https://supabase.com/docs/guides/auth) unfortunately this doesn't give code examples, but explains the process.  
+
+Supabase has a built in authentication table where accounts ID, email, and password are automatically stored. 
+
+# Animal Planned Views
+
+I'm thinking of having two views that can be queried to set up the two ways I think animals are likely to be represented on the site. Views are not ready yet, and I still need to sort out how Supabase's storage buckets work for the images. But the animal schema is up and access rules should be working.
 
 <strong> animal_card </strong>
 
