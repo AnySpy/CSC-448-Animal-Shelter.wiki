@@ -27,6 +27,26 @@ The code to contact the DB
       supabaseUrl,
       supabaseKey
     )
+### example query 
+    async function fetchAnimals() {
+        setLoading(true)
+        setError(null)
+
+        const { data, error } = await supabase
+          .from('animal')
+          .select('*')
+
+        if (error) {
+          console.error('Supabase error:', error)
+          setError(error.message)
+          setAnimals([])
+        } else {
+          console.log('Animals retrieved:', data)
+          setAnimals(data)
+        }
+
+        setLoading(false)
+      }
 
 # Data Limits
 
