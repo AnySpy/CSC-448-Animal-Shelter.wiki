@@ -4,7 +4,7 @@
 
 <strong>Publishable key:</strong> sb_publishable_Nl-WQpVBjoceCloNdl2VAg_gIAaxbjB
 
-Only the publishable key should be in any user side code the other key is basically only for server from what I understand.
+Only the publishable key should be in any user side code the other key is basically only for server from what I understand. The docs recomended storing these in a .env
 
 # Schema Diagram
 <img width="1396" height="1135" alt="image" src="https://github.com/user-attachments/assets/8d078417-9036-48eb-ae0e-10d84e2e18fa" />
