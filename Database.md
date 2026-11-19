@@ -104,3 +104,8 @@ password: volunteer
 
 email: adopter@service.com
 password: adopter
+
+# <Strong> In Progress Tasks </strong>
+* animal images
+* schema design for the various forms/application
+* hoping to make some views that drop the exact data that is needed for things like the preview cards instead of needing draw unecessary data or have more complex queries. 
