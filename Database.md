@@ -53,7 +53,7 @@ The code to contact the DB
 
 Using the data can be a bit tricky since the sources are async we need to use useState and useEffect to build the variables. 
 
- const [animal, setAnimal] = useState<Animal | null>(null);
+    const [animal, setAnimal] = useState<Animal | null>(null);
 
     useEffect(() => {
         async function loadAnimal() {
