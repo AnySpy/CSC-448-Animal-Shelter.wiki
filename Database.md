@@ -48,6 +48,28 @@ The code to contact the DB
         setLoading(false)
       }
 
+
+### Using queried data
+
+Using the data can be a bit tricky since the sources are async we need to use useState and useEffect to build the variables. 
+
+ const [animal, setAnimal] = useState<Animal | null>(null);
+
+    useEffect(() => {
+        async function loadAnimal() {
+            try {
+                const result = await AnimalService.getById(animalId);
+                setAnimal(result);
+            } catch (error) {
+                console.error('Error loading animal: ', error);
+            }
+        }
+
+        if (Number.isFinite(animalId)) {
+            loadAnimal();
+        }      
+    }, [animalId]);
+
 # Data Limits
 
 Supabase's free plan has an egress limit of 5gb. I'm a little worried that images will eat through that quickly once I have that part going may be worth using a place holder image from local files while building components and testing other aspects of the site. 
@@ -64,7 +86,7 @@ Supabase has a built in authentication table where accounts ID, email, and passw
 
 # Animal Planned Views
 
-I'm thinking of having two views that can be queried to set up the two ways I think animals are likely to be represented on the site. Views are not ready yet, and I still need to sort out how Supabase's storage buckets work for the images. But the animal schema is up and access rules should be working.
+There are two views for animals. 
 
 <strong> animal_card </strong>
 
@@ -72,10 +94,10 @@ this will be the small summary view that shows up in the list of search results
 
 * id (probably not presented to the user, but for query purposes needed)
 * name string
-* gender string
+* sex string
 * species string
 * breed string
-* age int (calculated from a date of birth on the backend)
+* biography (probably should be removed, but the website was expecting it so I included it)
 * img thumbnail url
 
 <strong> animal_profile </strong>
@@ -89,7 +111,7 @@ This is the more detailed view when you click on one of the search result cards
 * size (small, medium, large)
 * vaccinated bool
 * spay/neuter bool
-* img sequence url
+* images[] // list of urls 
 
 # Test Accounts
 
