@@ -116,7 +116,7 @@ This is the more detailed view when you click on one of the search result cards
 # Test Accounts
 
 email: manager@shelter.com
-password: manager
+password: Manager
 
 email staff@shelter.com
 password: shelterstaff (staff didn't meet a length requirement)
